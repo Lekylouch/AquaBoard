@@ -1,0 +1,75 @@
+kibot:
+  version: 1
+
+global:
+  out_dir: ''
+
+outputs:
+  # ── Schéma en PDF ─────────────────────────────────────
+  - name: schematic_pdf
+    comment: "Schéma complet en PDF"
+    type: pdf_sch_print
+    dir: docs
+    options:
+      output: aquaguard-schematic.pdf
+
+  # ── PCB en PDF (recto + verso) ────────────────────────
+  - name: pcb_pdf
+    comment: "PCB — toutes les couches en PDF"
+    type: pcb_print
+    dir: docs
+    options:
+      output: aquaguard-pcb.pdf
+      pages:
+        - layers:
+            - layer: F.Cu
+            - layer: B.Cu
+            - layer: F.Silkscreen
+            - layer: B.Silkscreen
+            - layer: Edge.Cuts
+
+  # ── BOM CSV ───────────────────────────────────────────
+  - name: bom_csv
+    comment: "Bill of Materials CSV"
+    type: bom
+    dir: bom
+    options:
+      output: aquaguard-bom.csv
+      columns:
+        - field: References
+        - field: Value
+        - field: Footprint
+        - field: Quantity Per Board
+      group_fields: [Value, Footprint]
+      sort_style: type_value
+
+  # ── Gerbers ───────────────────────────────────────────
+  - name: gerbers
+    comment: "Fichiers Gerber pour fabrication"
+    type: gerber
+    dir: gerbers
+    layers:
+      - layer: F.Cu
+      - layer: B.Cu
+      - layer: F.Mask
+      - layer: B.Mask
+      - layer: F.Paste
+      - layer: B.Paste
+      - layer: F.Silkscreen
+      - layer: B.Silkscreen
+      - layer: Edge.Cuts
+
+  - name: drill
+    comment: "Fichiers de perçage"
+    type: excellon
+    dir: gerbers
+
+  - name: gerbers_zip
+    comment: "ZIP Gerbers prêt à envoyer au fab"
+    type: compress
+    dir: .
+    options:
+      output: aquaguard-gerbers.zip
+      files:
+        - from_output: gerbers
+        - from_output: drill

@@ -1,0 +1,8 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "mylibrary") (type "KiCad") (uri "C:/Users/sylve/Downloads/Parts/mylibrary.pretty") (options "") (descr ""))
+	(lib (name "mylibrary") (type "KiCad") (uri "C:/Users/sylve/Downloads/Parts/mylibrary.pretty") (options "") (descr ""))
+	(lib (name "mylibrary") (type "KiCad") (uri "C:/Users/sylve/Downloads/Parts/mylibrary.pretty") (options "") (descr ""))
+	(lib (name "mylibrary") (type "KiCad") (uri "C:/Users/sylve/Downloads/Parts/mylibrary.pretty") (options "") (descr ""))
+	(lib (name "mylibrary") (type "KiCad") (uri "C:/Users/sylve/Downloads/Parts/mylibrary.pretty") (options "") (descr ""))
+)

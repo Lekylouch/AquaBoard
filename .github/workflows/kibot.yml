@@ -1,0 +1,36 @@
+name: KiBot — Generate outputs
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'hardware/kicad/**'
+  pull_request:
+    paths:
+      - 'hardware/kicad/**'
+  workflow_dispatch:
+
+jobs:
+  kibot:
+    runs-on: ubuntu-latest
+    container:
+      image: ghcr.io/inti-cmnb/kicad8_auto:latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Run KiBot
+        uses: INTI-CMNB/KiBot@v2_k8
+        with:
+          config: .github/kibot.yaml
+          dir: outputs-ci
+          schema: hardware/kicad/aquaguard.kicad_sch
+          board: hardware/kicad/aquaguard.kicad_pcb
+
+      - name: Upload outputs
+        uses: actions/upload-artifact@v4
+        with:
+          name: aquaguard-outputs-${{ github.sha }}
+          path: outputs-ci/
+          retention-days: 90

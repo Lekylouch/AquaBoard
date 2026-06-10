@@ -1,0 +1,32 @@
+# ── KiCad ──────────────────────────────────────────────
+*.kicad_prl
+*-backups/
+*_autosave*
+*.kicad_pcb-bak
+*.kicad_sch-bak
+fp-info-cache
+_autosave-*
+
+# ── Altium ─────────────────────────────────────────────
+History/
+__Previews/
+*.SchDocPreview
+*.PcbDocPreview
+*.APR_LIB
+*.Rpt
+*.REP
+*.LOG
+*.DRC
+Previews/
+
+# ── Outputs / archives ─────────────────────────────────
+*-backups/
+*.bak
+
+# ── OS ─────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+
+# ── Python ─────────────────────────────────────────────
+__pycache__/
+*.pyc

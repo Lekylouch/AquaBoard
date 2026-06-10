@@ -29,7 +29,7 @@ aquaguard-clean/
 
 ## Composants notables
 
-- ESP32-S2-MINI-1 (MCU WiFi)
+- ESP32-S3-MINI-1 (MCU WiFi)
 - LoRa-E5 (module LoRaWAN)
 - Quectel L80-R (GPS)
 
